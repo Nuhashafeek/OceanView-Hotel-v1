@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OceanView Hotel — Admin: Guest List</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <style>
+        .admin-wrapper {
+            margin-top: 110px;
+            padding-bottom: 80px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .admin-header h2 {
+            font-family: 'Georgia', serif;
+            font-size: 1.8rem;
+            color: #1A1A1A;
+        }
+
+        .admin-header span {
+            background: #805A40;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #C7B9A3;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            margin-bottom: 24px;
+            background: #fff;
+        }
+
+        .search-bar:focus {
+            border-color: #805A40;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 14px;
+            box-shadow: 0px 4px 18px rgba(0,0,0,0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: #805A40;
+            color: white;
+        }
+
+        thead th {
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #E8DCC7;
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #F5EFE7;
+        }
+
+        tbody td {
+            padding: 13px 16px;
+            font-size: 14px;
+            color: #1A1A1A;
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #E8DCC7;
+            color: #533a2e;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 50px;
+            color: #6D6257;
+            font-size: 15px;
+        }
+
+        .clear-btn {
+            background: transparent;
+            border: 2px solid #805A40;
+            color: #805A40;
+            padding: 8px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .clear-btn:hover {
+            background: #805A40;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="container nav-container">
+        <h2 style="font-weight:700; color:#533a2e; font-family:'Georgia',serif; font-size:2rem; letter-spacing:0.1em;">OCEANVIEW</h2>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="#" onclick="checkLoginBeforeBooking()">Booking</a>
+            <a href="index.html#about">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="guestRegistration.html">Register</a>
+            <a href="login.html">Login</a>
+        </div>
+    </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="container admin-wrapper">
+    <div class="admin-header">
+        <h2>👤 Registered Guests</h2>
+        <div style="display:flex; gap:12px; align-items:center;">
+            <span id="guestCount">0 Guests</span>
+            <button class="clear-btn" onclick="clearAll()">Clear All</button>
+        </div>
+    </div>
+
+    <input type="text" class="search-bar" id="searchInput" placeholder="🔍 Search by name, reservation number or room type..." oninput="renderTable()" />
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Reservation No.</th>
+                    <th>Guest Name</th>
+                    <th>Address</th>
+                    <th>Contact</th>
+                    <th>Room Type</th>
+                    <th>Check-In</th>
+                    <th>Check-Out</th>
+                    <th>Registered At</th>
+                </tr>
+            </thead>
+            <tbody id="guestTableBody">
+                <tr><td colspan="9" class="no-data">No guests registered yet.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="container" style="text-align:center; padding-bottom:30px; margin-top:0;">
+    <p style="color:#6D6257;">© 2026 OceanView Hotel. All rights reserved.</p>
+</div>
+
+<script>
+function checkLoginBeforeBooking() {
+    const user = localStorage.getItem("user");
+    if (!user) {
+        if (confirm("Please login to book a room. Go to login page?")) {
+            window.location.href = "login.html";
+        }
+    } else {
+        window.location.href = "userDashboard.html";
+    }
+}
+
+function renderTable() {
+    const guests = JSON.parse(localStorage.getItem("guests") || "[]");
+    const search = document.getElementById("searchInput").value.toLowerCase();
+    const tbody = document.getElementById("guestTableBody");
+
+    const filtered = guests.filter(g =>
+        g.guestName.toLowerCase().includes(search) ||
+        g.reservationNo.toLowerCase().includes(search) ||
+        g.roomType.toLowerCase().includes(search)
+    );
+
+    document.getElementById("guestCount").textContent = filtered.length + " Guest" + (filtered.length !== 1 ? "s" : "");
+
+    if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="no-data">No guests found.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = filtered.map((g, i) => `
+        <tr>
+            <td>${i + 1}</td>
+            <td><span class="badge">${g.reservationNo}</span></td>
+            <td>${g.guestName}</td>
+            <td>${g.address}</td>
+            <td>${g.contactNo}</td>
+            <td>${g.roomType}</td>
+            <td>${g.checkIn}</td>
+            <td>${g.checkOut}</td>
+            <td style="color:#6D6257; font-size:12px;">${g.registeredAt}</td>
+        </tr>
+    `).join("");
+}
+
+function clearAll() {
+    if (confirm("Are you sure you want to delete all guest records?")) {
+        localStorage.removeItem("guests");
+        renderTable();
+    }
+}
+
+renderTable();
+</script>
+
+</body>
+</html>

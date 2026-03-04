@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard | OceanView Resort</title>
+    <link rel="stylesheet" href="css/theme.css">
+
+    <style>
+        :root {
+            --sand: #F4EED8;
+            --ivory: #FFFDF8;
+            --gold: #C9A86A;
+            --brown: #7A5E42;
+            --dark: #42392D;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: var(--sand);
+            color: var(--dark);
+        }
+
+        .navbar {
+            width: 100%;
+            background: var(--ivory);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-sizing: border-box;
+        }
+
+        .brand { font-size: 22px; font-weight: 600; color: var(--brown); }
+
+        .tabs { display: flex; gap: 25px; }
+
+        .tab {
+            cursor: pointer;
+            font-size: 16px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+            transition: .3s;
+        }
+
+        .tab.active {
+            border-bottom: 2px solid var(--gold);
+            color: var(--brown);
+        }
+
+        .section {
+            display: none;
+            padding: 40px;
+            animation: fadeIn .4s ease;
+        }
+
+        .section.active { display: block; }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(10px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .panel-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .panel-card {
+            background: var(--ivory);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: .25s;
+            cursor: pointer;
+        }
+
+        .panel-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        .panel-card h3 { margin-bottom: 10px; color: var(--brown); font-size: 20px; }
+        .panel-card p { color: var(--dark); font-size: 14px; }
+
+        .room-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .room-card {
+            background: var(--ivory);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: .25s;
+        }
+
+        .room-card:hover { transform: translateY(-4px); }
+
+        .card {
+            background: var(--ivory);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            max-width: 400px;
+        }
+
+        /* FORM BOX - same as admin */
+        .form-box {
+            padding: 20px;
+            background: var(--ivory);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #d9cbb2;
+            margin-bottom: 14px;
+            box-sizing: border-box;
+        }
+
+        /* TABLE - same as admin */
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 10px; border-bottom: 1px solid #d9cbb2; text-align: left; }
+        th { background: #F4EED8; color: var(--brown); }
+
+        .btn {
+            background: var(--gold);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .btn:hover { background: #b89657; }
+
+        .btn-full {
+            background: var(--gold);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            width: 100%;
+            margin-top: 6px;
+        }
+
+        .btn-full:hover { background: #b89657; }
+
+        .empty {
+            text-align: center;
+            font-style: italic;
+            color: var(--brown);
+        }
+
+        h2 { color: var(--brown); margin-bottom: 10px; }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="brand">OceanView Resort</div>
+    <div class="tabs">
+        <div class="tab active" onclick="showSection('home', event)">Home</div>
+        <div class="tab" onclick="showSection('rooms', event)">Rooms</div>
+        <div class="tab" onclick="showSection('reserve', event)">Reserve</div>
+        <div class="tab" onclick="showSection('myres', event)">My Reservations</div>
+        <div class="tab" onclick="showSection('billing', event)">Billing</div>
+        <div class="tab" onclick="showSection('profile', event)">Profile</div>
+        <div class="tab" onclick="logout()">Logout</div>
+    </div>
+</div>
+
+<!-- HOME -->
+<div id="home" class="section active">
+    <h2>Welcome to OceanView Resort</h2>
+    <div class="panel-grid">
+        <div class="panel-card" onclick="showSection('rooms', event)">
+            <h3>Available Rooms</h3>
+            <p>Browse and select from our available rooms.</p>
+        </div>
+        <div class="panel-card" onclick="showSection('myres', event)">
+            <h3>My Reservations</h3>
+            <p>View, edit or cancel your bookings.</p>
+        </div>
+        <div class="panel-card" onclick="showSection('billing', event)">
+            <h3>Billing</h3>
+            <p>View and print your invoices.</p>
+        </div>
+        <div class="panel-card" onclick="showSection('profile', event)">
+            <h3>Profile</h3>
+            <p>Update your username and password.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ROOMS -->
+<div id="rooms" class="section">
+    <h2>Available Rooms</h2>
+    <div id="roomsList" class="room-grid">Loading rooms...</div>
+</div>
+
+<!-- RESERVE -->
+<div id="reserve" class="section">
+    <h2>Make a Reservation</h2>
+    <div class="card">
+        <label>Room ID</label>
+        <input id="resRoomId">
+        <label>Check-in Date</label>
+        <input type="date" id="checkIn">
+        <label>Check-out Date</label>
+        <input type="date" id="checkOut">
+        <button class="btn-full" onclick="makeReservation()">Reserve</button>
+    </div>
+</div>
+
+<!-- MY RESERVATIONS -->
+<div id="myres" class="section">
+    <h2>My Reservations</h2>
+    <div id="myReservations" class="room-grid">Loading...</div>
+
+    <div id="editModal" class="card" style="display:none; margin-top:20px;">
+        <h3>Edit Reservation</h3>
+        <input type="hidden" id="editResNumber">
+        <label>New Check-in Date:</label>
+        <input type="date" id="editCheckIn">
+        <label>New Check-out Date:</label>
+        <input type="date" id="editCheckOut">
+        <button class="btn-full" onclick="saveEdit()">Save Changes</button>
+        <button class="btn-full" style="background:#bbb; margin-top:10px;" onclick="closeEdit()">Cancel</button>
+    </div>
+</div>
+
+<!-- BILLING -->
+<div id="billing" class="section">
+    <h2>My Billing</h2>
+
+    <div class="form-box">
+        <h3>Calculate Bill</h3>
+        <input id="calcResNumber" placeholder="Reservation Number" style="max-width:280px;">
+        <button class="btn" onclick="calculateUserBill()">Calculate & Save Bill</button>
+    </div>
+
+    <h3>My Bills</h3>
+    <table id="userBillingTable"></table>
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="section">
+    <h2>My Profile</h2>
+    <div class="card">
+        <label>Username</label>
+        <input id="profileUsername" disabled>
+        <label>New Password</label>
+        <input id="profilePassword" type="password" placeholder="New password">
+        <button class="btn-full" onclick="updateProfile()">Update Profile</button>
+    </div>
+    <p id="profileMessage" style="margin-top:15px; color:var(--brown);"></p>
+</div>
+
+<script src="js/userDashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OceanView Hotel — Guest Registration</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <style>
+        .reg-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 100px;
+            padding-bottom: 80px;
+        }
+
+        .reg-box {
+            background: #E8DCC7;
+            border-radius: 16px;
+            padding: 45px 45px;
+            box-shadow: 0px 4px 18px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .reg-box h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1A1A1A;
+            font-family: 'Georgia', serif;
+            margin-bottom: 8px;
+        }
+
+        .reg-box p.subtitle {
+            color: #6D6257;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #533a2e;
+            margin-bottom: 6px;
+        }
+
+        .optional {
+            font-weight: 400;
+            color: #9e8b7d;
+            font-size: 11px;
+            margin-left: 4px;
+        }
+
+        .form-group input {
+            padding: 12px 14px;
+            border: 1.5px solid #C7B9A3;
+            border-radius: 10px;
+            background: #fff;
+            font-size: 14px;
+            color: #1A1A1A;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #805A40;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #805A40;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 0.06em;
+            transition: background 0.25s;
+            margin-top: 6px;
+        }
+
+        .submit-btn:hover {
+            background: #6b462f;
+        }
+
+        .success-msg {
+            display: none;
+            background: #d4edda;
+            color: #2e7d32;
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-top: 14px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1.5px solid #C7B9A3;
+            margin: 22px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="container nav-container">
+        <h2 style="font-weight:700; color:#533a2e; font-family:'Georgia',serif; font-size:2rem; letter-spacing:0.1em;">OCEANVIEW</h2>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="#" onclick="checkLoginBeforeBooking()">Booking</a>
+            <a href="index.html#about">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="guestRegistration.html" style="color:#805A40;">Register</a>
+            <a href="login.html">Login</a>
+        </div>
+    </div>
+</div>
+
+<!-- FORM -->
+<div class="reg-wrapper">
+    <div class="reg-box">
+        <h2>Guest Registration</h2>
+        <p class="subtitle">Please fill in your personal details to register as a guest.</p>
+
+        <hr class="divider">
+
+        <!-- Row 1: Full Name & Email -->
+        <div class="form-row">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="guestName" placeholder="e.g. John Silva" />
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="guestEmail" placeholder="e.g. john@gmail.com" />
+            </div>
+        </div>
+
+        <!-- Address -->
+        <div class="form-group">
+            <label>Address</label>
+            <input type="text" id="address" placeholder="Street, City, Country" />
+        </div>
+
+        <!-- Contact Number -->
+        <div class="form-group">
+            <label>Contact Number</label>
+            <input type="tel" id="contactNo" placeholder="+94 77 123 4567" />
+        </div>
+
+        <!-- NIC (Optional) -->
+        <div class="form-group">
+            <label>NIC / Passport Number <span class="optional">(optional)</span></label>
+            <input type="text" id="nicNo" placeholder="e.g. 200012345678" />
+        </div>
+
+        <button class="submit-btn" onclick="registerGuest()">REGISTER</button>
+        <div class="success-msg" id="successMsg"></div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="container" style="text-align:center; padding-bottom:30px; margin-top:0;">
+    <p style="color:#6D6257;">© 2026 OceanView Hotel. All rights reserved.</p>
+</div>
+
+<script>
+function checkLoginBeforeBooking() {
+    const user = localStorage.getItem("user");
+    if (!user) {
+        if (confirm("Please login to book a room. Go to login page?")) {
+            window.location.href = "login.html";
+        }
+    } else {
+        window.location.href = "userDashboard.html";
+    }
+}
+
+function registerGuest() {
+    const guestName  = document.getElementById("guestName").value.trim();
+    const guestEmail = document.getElementById("guestEmail").value.trim();
+    const address    = document.getElementById("address").value.trim();
+    const contactNo  = document.getElementById("contactNo").value.trim();
+    const nicNo      = document.getElementById("nicNo").value.trim();
+
+    if (!guestName || !guestEmail || !address || !contactNo) {
+        alert("⚠️ Please fill in all required fields.");
+        return;
+    }
+
+    // Auto-generate reservation number
+    const reservationNo = "RES-" + Date.now().toString().slice(-6);
+
+    const guest = {
+        reservationNo,
+        guestName,
+        guestEmail,
+        address,
+        contactNo,
+        nicNo: nicNo || "N/A",
+        registeredAt: new Date().toLocaleString()
+    };
+
+    const guests = JSON.parse(localStorage.getItem("guests") || "[]");
+    guests.push(guest);
+    localStorage.setItem("guests", JSON.stringify(guests));
+
+    const msg = document.getElementById("successMsg");
+    msg.textContent = `✅ Registration successful! Your Reservation No: ${reservationNo}`;
+    msg.style.display = "block";
+
+    // Clear form
+    document.getElementById("guestName").value = "";
+    document.getElementById("guestEmail").value = "";
+    document.getElementById("address").value = "";
+    document.getElementById("contactNo").value = "";
+    document.getElementById("nicNo").value = "";
+}
+</script>
+
+</body>
+</html>

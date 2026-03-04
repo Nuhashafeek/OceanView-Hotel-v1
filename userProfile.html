@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Profile</title>
+    <link rel="stylesheet" href="css/theme.css">
+
+    <style>
+        body { background: #F5F1E8; font-family: Poppins, sans-serif; }
+        .container { max-width: 500px; margin: 40px auto; background: white; padding: 30px;
+                     border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #7A5E42; }
+        label { font-weight: 600; color: #7A5E42; }
+        input { width: 100%; padding: 12px; border-radius: 8px; margin-bottom: 15px;
+                border: 1px solid #c7b8a0; }
+        .btn { background: #C9A86A; color: white; border: none; padding: 12px;
+               width: 100%; border-radius: 8px; cursor: pointer; }
+        .btn:hover { background: #b89356; }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>User Profile</h2>
+
+    <label>Username</label>
+    <input id="username" readonly>
+
+    <label>Role</label>
+    <input id="role" readonly>
+
+    <label>New Password</label>
+    <input type="password" id="newPass">
+
+    <button class="btn" onclick="updatePassword()">Update Password</button>
+</div>
+
+<script src="js/userProfile.js"></script>
+</body>
+</html>

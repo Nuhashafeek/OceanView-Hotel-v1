@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard — OceanView</title>
+    <link rel="stylesheet" href="css/theme.css">
+
+    <style>
+        body {
+            background: #F5F1E8;
+            font-family: "Segoe UI", sans-serif;
+            margin: 0;
+        }
+
+        .nav {
+            background: #FFFFFF;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #E0D8CE;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav a {
+            margin-right: 25px;
+            text-decoration: none;
+            color: #6F5B4A;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .nav a:hover { color: #A0795E; }
+
+        .main {
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        h2 { color: #7A604D; margin-bottom: 20px; }
+
+        .section {
+            display: none;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            margin-top: 20px;
+        }
+
+        .section.active { display: block; }
+
+        .panel-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .panel-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .panel-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        .panel-card h3 { margin-bottom: 10px; color: #8A6B54; font-size: 20px; }
+        .panel-card p { color: #5C4D42; font-size: 14px; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+
+        th, td { padding: 10px; border-bottom: 1px solid #E0D8CE; text-align: left; }
+
+        th { background: #F1E8DD; color: #6F5B4A; }
+
+        .btn {
+            padding: 8px 14px;
+            background: #C19A6B;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn:hover { background: #A6784F; }
+
+        .input-field {
+            padding: 10px;
+            width: 280px;
+            border-radius: 6px;
+            border: 1px solid #C8B8A8;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .form-box {
+            padding: 20px;
+            background: #FAF7F1;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            width: 380px;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+        }
+
+        .modal-box h3 {
+            color: #7A604D;
+            margin-bottom: 20px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-cancel {
+            padding: 8px 14px;
+            background: #E0D8CE;
+            color: #6F5B4A;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-cancel:hover { background: #C8B8A8; }
+    </style>
+</head>
+
+<body>
+
+<div class="nav">
+    <div style="font-size:22px; font-weight:600; color:#8A6B54;">OceanView Admin</div>
+    <div>
+        <a onclick="openSection('home')">Dashboard</a>
+        <a onclick="openSection('rooms')">Rooms</a>
+        <a onclick="openSection('reservations')">Reservations</a>
+        <a onclick="openSection('billing')">Billing</a>
+        <a onclick="openSection('users')">Users</a>
+        <a onclick="openSection('logs')">Logs</a>
+        <a href="index.html">Logout</a>
+    </div>
+</div>
+
+<div class="main">
+
+    <!-- HOME -->
+    <div id="home" class="section active">
+        <h2>Admin Control Panel</h2>
+        <div class="panel-grid">
+            <div class="panel-card" onclick="openSection('rooms')">
+                <h3>Manage Rooms</h3>
+                <p>Add, update, or remove rooms.</p>
+            </div>
+            <div class="panel-card" onclick="openSection('reservations')">
+                <h3>Manage Reservations</h3>
+                <p>View & update customer bookings.</p>
+            </div>
+            <div class="panel-card" onclick="openSection('billing')">
+                <h3>Billing Overview</h3>
+                <p>Invoices & payment status.</p>
+            </div>
+            <div class="panel-card" onclick="openSection('users')">
+                <h3>User Accounts</h3>
+                <p>Manage customers & admins.</p>
+            </div>
+            <div class="panel-card" onclick="openSection('logs')">
+                <h3>System Logs</h3>
+                <p>Track system activity.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ROOMS -->
+    <div id="rooms" class="section">
+        <h2>Manage Rooms</h2>
+        <div class="form-box">
+            <h3>Add Room</h3>
+            <input class="input-field" id="roomNum" placeholder="Room Number">
+            <input class="input-field" id="roomType" placeholder="Room Type">
+            <input class="input-field" id="roomRate" placeholder="Rate Per Night">
+            <input class="input-field" id="roomCap" placeholder="Capacity">
+            <button class="btn" onclick="addRoom()">Add Room</button>
+        </div>
+        <h3>All Rooms</h3>
+        <table id="roomTable"></table>
+    </div>
+
+    <!-- RESERVATIONS -->
+    <div id="reservations" class="section">
+        <h2>Manage Reservations</h2>
+        <table id="reservationTable"></table>
+    </div>
+
+    <!-- BILLING -->
+<div id="billing" class="section">
+    <h2>Billing Management</h2>
+
+    <div class="form-box">
+        <h3>Calculate Bill</h3>
+        <input class="input-field" id="calcResNumber" placeholder="Reservation Number">
+        <button class="btn" onclick="calculateBill()">Calculate & Save Bill</button>
+    </div>
+
+    <h3>All Bills</h3>
+    <table id="billingTable"></table>
+</div>
+
+    <!-- USERS -->
+    <div id="users" class="section">
+        <h2>User Accounts</h2>
+        <div class="form-box">
+            <h3>Create New User</h3>
+            <input class="input-field" id="newUser" placeholder="Username">
+            <input class="input-field" id="newPass" placeholder="Password">
+            <input class="input-field" id="newRole" placeholder="Role (ADMIN/USER)">
+            <button class="btn" onclick="createUser()">Add User</button>
+        </div>
+        <table id="userTable"></table>
+    </div>
+
+    <!-- LOGS -->
+    <div id="logs" class="section">
+        <h2>System Logs</h2>
+        <div id="logOutput"></div>
+    </div>
+
+</div>
+
+<!-- EDIT USER MODAL -->
+<div class="modal-overlay" id="editUserModal">
+    <div class="modal-box">
+        <h3>Edit User</h3>
+        <input type="hidden" id="editUserId">
+        <input class="input-field" id="editUsername" placeholder="Username">
+        <input class="input-field" id="editPassword" placeholder="New Password">
+        <input class="input-field" id="editRole" placeholder="Role (ADMIN/USER)">
+        <div class="modal-actions">
+            <button class="btn" onclick="saveEditUser()">Save Changes</button>
+            <button class="btn-cancel" onclick="closeEditModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
